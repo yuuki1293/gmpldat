@@ -12,6 +12,11 @@ python3 -m pip install git+https://github.com/yuuki1293/gmpldat.git
 GitHub から ZIP を入手した場合は、展開先で `python3 -m pip install .` を実行してください。
 インストールせず、`gmpldat.py` を自分のスクリプトと同じディレクトリに置いても使えます。
 
+## ガイド
+
+- [Getting Started](docs/getting-started.md) — インストール、スカラーの読み取り、ファイルの編集と保存
+- [サンプルコード集](examples/) — 実行できる Python スクリプトと GLPK 用のサンプルデータ
+
 ## 読み込みと編集
 
 たとえば、次の `network.dat` を読み込みます。

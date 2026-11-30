@@ -1,0 +1,6 @@
+data;
+set V := A B C;
+set E := (A,B) (B,C);
+param N_t := 3;
+param distance := A B 12 B C 15;
+end;
