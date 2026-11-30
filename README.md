@@ -38,8 +38,8 @@ data = load(
     param_dims={"l_d": 2},
 )
 
-nodes = [node for (node,) in data.sets["V_d", ()]]
-edges = data.sets["E_d", ()]
+nodes = data.members("V_d")
+edges = data.members("E_d")
 distances = data.params["l_d"]
 
 distances["A", "B"] = 14
@@ -79,6 +79,10 @@ dump(data, "paths.dat")
 既定値は `defaults` に格納されます。表形式の欠損セル `.` は値の辞書から省略されます。
 
 ## API
+
+- `data.scalar("N_t")` は明示的に定義されたスカラー値を返します。
+- `data.members("V_d")` は集合の要素を新しいリストで返します。1要素タプルは値に展開し、多次元タプルは保持します。添字付き集合は `data.members("Route", "A", "B", 1)` のように指定します。
+- 対象の値や集合が存在しない場合は `KeyError` が発生します。データを編集する場合は `data.params` や `data.sets` を使います。
 
 - `load(file, *, set_dims=None, param_dims=None, encoding="utf-8")` はパスまたはテキストストリームを読みます。
 - `loads(source, *, set_dims=None, param_dims=None)` は文字列を読みます。

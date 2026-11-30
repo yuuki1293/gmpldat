@@ -20,10 +20,10 @@ pip がない場合は、[gmpldat.py](../gmpldat.py) をダウンロードし、
 from gmpldat import loads
 
 data = loads("param N_t := 12;")
-print(data.params["N_t"][()])  # 12
+print(data.scalar("N_t"))  # 12
 ```
 
-スカラーの添字は空タプル `()` です。添字付きパラメータは `data.params["distance"]["A", "B"]` のように取得します。
+添字付きパラメータは `data.params["distance"]["A", "B"]` のように取得します。
 
 ## 3. ファイルを編集して保存する
 
@@ -38,12 +38,13 @@ data = load(
     param_dims={"distance": 2},
 )
 
-print(data.sets["E", ()])  # [('A', 'B'), ('B', 'C')]
+print(data.members("V"))  # ['A', 'B', 'C']
+print(data.members("E"))  # [('A', 'B'), ('B', 'C')]
 data.params["distance"]["A", "B"] = 14
 dump(data, "network_out.dat")
 ```
 
-`data.sets["E", ()]` の `()` は、集合 `E` 自体に添字がないことを表します。各要素は辺を表す2要素タプルです。
+`members()` は、ノード集合のような1次元集合では値のリストを返し、辺集合のような多次元集合ではタプルのリストを返します。添字付き集合も `data.members("PathEdges", "A", "C", 1)` のように取得できます。
 
 `set_dims` は集合の**要素タプルの長さ**、`param_dims` は値を除いた**添字の数**です。
 `glpsol` は `.mod` の宣言を先に読みます。`gmpldat` で `.dat` を単独で読むときは、`A B C` のように区切り方が一意に決まらない箇所の次元を引数で伝えます。

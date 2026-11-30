@@ -30,6 +30,17 @@ class Data:
     params: Dict[str, Dict[Key, Atom]] = field(default_factory=dict)
     defaults: Dict[str, Atom] = field(default_factory=dict)
 
+    def scalar(self, name: str) -> Atom:
+        """Return the explicit scalar value, or raise KeyError if it is absent."""
+        return self.params[name][()]
+
+    def members(self, name: str, *index: Atom) -> List[Union[Atom, Key]]:
+        """Return a new list, unwrapping singleton member tuples."""
+        return [
+            member[0] if len(member) == 1 else member
+            for member in self.sets[name, index]
+        ]
+
 
 _NAME = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
 _NUMBER = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[Ee][+-]?[0-9]+)?")

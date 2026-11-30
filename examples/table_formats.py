@@ -20,7 +20,7 @@ def main():
         print(error)
 
     data = loads(SOURCE, set_dims={"E": 2}, param_dims={"demand": 2})
-    print("Path 1:", data.sets["PathEdges", ("A", "C", 1)])
+    print("Path 1:", data.members("PathEdges", "A", "C", 1))
     print("Demand A -> C:", data.params["demand"]["A", "C"])
     # The missing matrix cell is omitted from the mapping.
     print("Distance A -> C:", data.params["distance"].get(

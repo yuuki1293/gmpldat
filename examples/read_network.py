@@ -11,9 +11,9 @@ def main():
         set_dims={"V": 1},
         param_dims={"distance": 2},
     )
-    print("N_t =", data.params["N_t"][()])
-    print("Nodes:", [node for (node,) in data.sets["V", ()]])
-    for u, v in data.sets["E", ()]:
+    print("N_t =", data.scalar("N_t"))
+    print("Nodes:", data.members("V"))
+    for u, v in data.members("E"):
         print(f"{u} -> {v}: {data.params['distance'][u, v]}")
 
 
